@@ -65,8 +65,8 @@ const press = (page, code) => page.keyboard.press(code);
   await press(page, 'ArrowDown'); await press(page, 'ArrowDown'); await press(page, 'Space'); await page.waitForTimeout(600);
   console.log('->', await page.evaluate(() => SH.debug.cur()));
   await shot('11-options');
-  // rebind: focus the first key row (index 6) with clicks via intents
-  await page.evaluate(() => { SH.screens.options.menu.focus = 6; });
+  // rebind: focus the first key row (index 7) with clicks via intents
+  await page.evaluate(() => { SH.screens.options.menu.focus = 7; });
   await press(page, 'Space'); await page.waitForTimeout(200);
   await press(page, 'KeyJ'); await page.waitForTimeout(200); await shot('12-options-rebound');
   console.log('keys', await page.evaluate(() => JSON.stringify(SH.store.settings.keys)));

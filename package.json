@@ -1,6 +1,6 @@
 {
   "name": "skye-hop",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Skye Hop - one-button sky climber mini game (Cloud9 x JetBrains Sky's The Limit Hackathon, Event Mini Game). Made by Retrogamingdad.",
   "license": "MIT",
@@ -9,7 +9,8 @@
     "start": "npx http-server game -p 8080",
     "sim": "node tests/balance-sim.js 300",
     "e2e": "node tests/e2e.js",
-    "smoke": "node tests/t2.js"
+    "smoke": "node tests/t2.js",
+    "v02": "node tests/v02.js"
   },
   "devDependencies": {
     "playwright-core": "^1.50.0"

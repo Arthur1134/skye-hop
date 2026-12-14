@@ -16,6 +16,9 @@ Because the hackathon needs a PUBLIC, OPEN-SOURCE repo, only assets we are allow
 | game/assets/img/cloud-white.png, cloud-storm.png, cloud-spring.png | AI image generation, green background removed (art-src/cloud_*.jpg) | same as above |
 | game/assets/img/bg1.jpg ... bg5.jpg | AI image generation - painted sky zones (sunny, golden hour, twilight, stratosphere, space) (art-src/bg*.jpg) | same as above |
 | game/icons/icon-*.png, apple-touch-icon.png | Composed by tools/make-icons.py from the images above + the title text in Lilita One | same as above |
+| key-art/skye-hop-keyart-1280x720.jpg, skye-hop-keyart-720x1280.jpg (v0.2) | AI image generation (Grok Bot image tool) with the Skye sprite as a reference image so the mascot matches; raw files in art-src/keyart_16x9.jpg and keyart_9x16.jpg. Not loaded by the game (marketing/video thumbnail only). | same as above |
+| game/src/qr-data.js (v0.2) | QR matrix for the phone test link, computed by tools/make-qr.py with the open-source **segno** Python library (BSD-3-Clause) at build time; no QR library ships with the game. The QR code format is an open standard (ISO/IEC 18004). | MIT (generated data) |
+| Zone-tinted clouds (v0.2) | Made in code at load time from cloud-white.png (game/src/art.js) | same as above |
 | Stars, power-up icons, glows, sparks | Drawn in code (game/src/art.js) | MIT |
 
 Prompt style used for every image: "polished modern 3D-rendered cartoon style like a premium mobile game, soft painterly lighting, rich saturated colors, smooth shapes (not pixel art)". No Cloud9, JetBrains, Riot or other third-party logos, names or characters were requested or used.
@@ -36,3 +39,4 @@ No downloaded CC0 music file was used in v0.1, because the synth music has no re
 ## Log of changes
 - 2026-12-14 v0.1.0: first playable. All assets above created today.
 - 2026-12-14 v0.1.1: no asset changes (popup text fix only).
+- 2026-12-14 v0.2.0: added key art (2 AI images), QR data file, zone-tinted clouds (in code). Music is still synthesized (added a second chord section and lead phrases in audio.js); no music files or third-party packs were added.

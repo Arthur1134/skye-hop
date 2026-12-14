@@ -1,4 +1,4 @@
-# Skye Hop - Game Design Document (v0.1)
+# Skye Hop - Game Design Document (v0.2)
 
 Working title was "Sky's The Limit Climber"; the game is now called **Skye Hop** (tagline: "The Sky's The Limit"). The mascot is **Skye**.
 Made by Retrogamingdad (Arthur McConnell). Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon, **Category 3: Event Mini Game** (fans play it at a Cloud9 booth).
@@ -96,7 +96,7 @@ Backgrounds crossfade across a 140 m band, with three parallax cloud layers, twi
 | Gamepad | A (also X/Y) = turn around, Start = pause, B = back, D-pad / left stick = menus. |
 
 ## 9. Screens
-Title, Play (HUD: score, altitude, stars, power-up timers with bars, combo, zone banner, pause button, "top score" line on the wall), Pause (resume, music/sound sliders, quit), Game Over, Initials, Leaderboard (top 10 in localStorage), Options (music, sound, booth auto-reset, screen shake, fullscreen, key rebinding, reset keys, clear leaderboard with confirm), How To Play, Credits ("Made by Retrogamingdad"). The title screen and the icon both show the name "SKYE HOP".
+Title (sunburst, sparkles, drifting clouds, logo shine, passing storm gull; QR panel on wide screens), Demo (attract mode, see section 13), Play (HUD: score, altitude, stars, power-up timers with bars, combo, zone banner, pause button, "top score" line on the wall), Pause (resume, music/sound sliders, quit), Game Over, Initials, Leaderboard (top 10 in localStorage), Options (music, sound, booth auto-reset, screen shake, reduced motion, fullscreen, key rebinding, reset keys, clear leaderboard with confirm), How To Play, Credits ("Made by Retrogamingdad", plus a button to the Scan-to-play QR screen). The title screen and the icon both show the name "SKYE HOP".
 
 ## 10. Art, audio and tech
 - **Art direction:** modern, polished, smooth 3D-cartoon / painterly look like Arthur's Bigfoot HTML5 games (glossy orange-gradient title, glossy buttons, painted backgrounds). NOT pixel art.
@@ -114,5 +114,29 @@ Title, Play (HUD: score, altitude, stars, power-up timers with bars, combo, zone
 
 ## 12. Roadmap
 **v0.1 (done):** full flow (title, play, game over, initials, leaderboard, options, how to play, credits), touch, keyboard with rebinding, gamepad, booth auto-reset, synth audio, 5 zones, 4 power-ups, gulls, crumbling and spring clouds, tests.
-**v0.2 (next, do inside WebStorm / Air / Junie):** attract-mode "ghost" demo on the title screen; real music pass; a few more cloud/gull patterns; daily/session best on the side panel; QR code to play on a phone; accessibility (reduced motion); tune with real players.
-**v0.3:** polish video capture mode, final art pass (title key art), submission package (README, AI_SHOWCASE.md, demo hosting).
+**v0.2 (done 2026-12-14, see section 13):** attract-mode demo, QR code to play on a phone, per-zone platform patterns, reduced-motion option, title polish, key art, small music upgrade.
+**v0.2.x / v0.3 candidates (do inside WebStorm / Air / Junie once they are really being used):** daily/session best on the side panel; tune with real players; more gull patterns; a real music pass if a CC0 track is found.
+**v0.3:** polish video capture mode, final art pass, submission package (README, AI_SHOWCASE.md, demo hosting).
+
+## 13. v0.2 additions (2026-12-14)
+**Attract / demo mode (booth).** With booth auto-reset ON, after 30 s of nobody touching the title screen, Skye plays by itself: a small autopilot (src/bot.js, the same bot the balance simulation uses, skill 1.9) climbs a hand-picked seed with a shield so the run looks good. It is silent except for the menu music, shows a DEMO badge and a pulsing "TAP / PRESS SPACE / PRESS A TO PLAY!" bar, never saves a score and does not count as a game played. Any key, click, tap or pad button starts a real game; ESC/B goes back to the title. When the demo run ends (or after 38 s) the attract leaderboard shows for 10 s, then the title returns and the 30 s idle timer starts again.
+
+**QR code.** A QR code for `https://arthur1134.github.io/test-4nrqgz4ne2/skyehop/` (the phone test copy) is drawn in a "PLAY ON YOUR PHONE / Scan with your camera" panel on the title and game-over screens when the window is wide enough for side panels (booth screens), and on its own full screen reachable from CREDITS ("SCAN TO PLAY ON YOUR PHONE"). The matrix is pre-computed by tools/make-qr.py (open-source segno library, error correction M, version 4) into src/qr-data.js, so the game needs no library. If the hosted link ever changes, rerun `python3 tools/make-qr.py <new-url>`. Tests decode the QR from real screenshots with OpenCV.
+
+**Platform patterns per zone.** On top of the random clouds, set-pieces appear about every 4th platform after 40 m. Each is built to stay reachable (the balance sim checks every gap against the bounce height):
+| Zone | Patterns |
+|---|---|
+| Sunny Skies | stairs, zigzag, column (rest stop with stars and sometimes a power-up) |
+| Golden Hour | fork (two clouds per row, one is a spring), chain of moving clouds, spring tower, stairs |
+| Twilight | crumble bridge, zigzag, spring tower, fork (spring or crumble) |
+| Stratosphere | narrow path, moving chain, crumble bridge, spring tower |
+| Outer Space | drift (wide moving clouds, long gaps for the low gravity), narrow path, fork (moving or crumbling), spring tower |
+Clouds are also tinted per zone (warm gold, twilight purple, icy cyan, space teal) and glow in the two highest zones.
+
+**Reduced motion.** New option "Reduced motion" (saved as `reduce` in `skyClimber_v1_settings`; the default follows the system "prefers-reduced-motion" setting). When on: no screen shake, no white flash, no slow-motion on death, no death spin, no speed lines, fewer particles, no cloud sway or strong parallax, no spring pulse, gentle title (small hop, no rotating rays, no logo shine or wobble, no passing gull) and calmer text pulses.
+
+**Title and key art.** The title now has a rotating sunburst, rising sparkles, drifting side clouds, a glow behind Skye, a slow shine across the logo and an occasional storm gull flying past. New AI key art (Skye leaping off a cloud, matched to the sprite with a reference image) is saved in key-art/ (16:9 for the video thumbnail / Devpost, 9:16 for phones). The game itself does not load it, so the game folder stays small.
+
+**Music.** Still 100% synthesized. Added a second chord section (every 4 bars) and short repeating lead phrases instead of a pure random walk so the tune is easier to remember.
+
+**Balance (headless sim, 60 seeds each):** no input about 12 s, sloppy bot about 46 s, OK bot about 58 s, great bot about 130 s median. Same ballpark as v0.1.1 (50 s / 66 s), a little harder because of crumble bridges and narrow paths.

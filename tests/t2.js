@@ -26,7 +26,8 @@ const URL = 'file://' + path.resolve(__dirname, '../game/index.html');
   // booth idle: title -> attract board
   await page.evaluate(() => SH.go('title')); await page.waitForTimeout(700);
   await page.evaluate(() => { SH.input.last = performance.now() - 31000; }); await page.waitForTimeout(900);
-  console.log('idle 31s on title ->', await page.evaluate(() => SH.debug.cur()));
+  console.log('idle 31s on title ->', await page.evaluate(() => SH.debug.cur()), '(expect demo)');
+  await page.evaluate(() => { SH.go('board', { from: 'attract' }); }); await page.waitForTimeout(700);
   await page.evaluate(() => { SH.input.last = performance.now() - 11000; }); await page.waitForTimeout(900);
   console.log('idle 11s on attract board ->', await page.evaluate(() => SH.debug.cur()));
   // name entry auto-submit
