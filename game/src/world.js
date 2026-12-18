@@ -32,7 +32,11 @@
   }
   Game.prototype.ev = function (name, d) { if (this.onEvent) this.onEvent(name, d || {}); };
   Game.prototype.diff = function () { return clamp(this.meters / 2200, 0, 1); };
-  Game.prototype.speedX = function () { return lerp(320, 380, this.diff()); };
+  // v0.2.1 controls tweak: horizontal speed is in play-column pixels per second, so on a narrower phone column
+  // (about 430-600 wide) Skye crosses the screen up to ~1.6x faster than on the wide 780 layout, which reads as
+  // slippery/loose. Below a 720-wide column, scale horizontal speed with the column width (floor 0.8) so the
+  // screen-relative speed on a phone matches the wide layout. Wide layouts (PW >= 720) are unchanged.
+  Game.prototype.speedX = function () { return lerp(320, 380, this.diff()) * clamp(this.PW / 720, 0.8, 1); };
   // v0.2.1 tighter controls: horizontal speed eases toward the new direction at TURN_ACCEL instead of snapping in one frame.
   // The ramp is very fast (a full reversal takes ~45 ms) so turns feel crisp and deliberate rather than floaty, and the
   // lean/tilt catches up twice as fast. Walls still reverse instantly.
@@ -181,7 +185,19 @@
       this.parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.4 + Math.random() * 0.5, max: 0.9, size: (size || 22) * (0.6 + Math.random() * 0.8), kind: 'spark', col: col || '#fff3a0', g: 500, rot: Math.random() * 6 });
     }
   };
-  Game.prototype.text = function (x, y, s, col, size) { this.texts.push({ x: x, y: y, s: s, col: col || '#fff', size: size || 44, life: 1.1, max: 1.1 }); };
+  Game.prototype.text = function (x, y, s, col, size) {
+    size = size || 44;
+    // v0.2.1: stagger a new popup vertically if it would land on top of a recent one (e.g. "PERFECT x2" and "+50")
+    for (var pass = 0; pass < 4; pass++) {
+      var moved = false;
+      for (var i = 0; i < this.texts.length; i++) {
+        var o = this.texts[i], gap = (o.size + size) * 0.62;
+        if (Math.abs(o.x - x) < 200 && Math.abs(o.y - y) < gap) { y = o.y - gap; moved = true; }
+      }
+      if (!moved) break;
+    }
+    this.texts.push({ x: x, y: y, s: s, col: col || '#fff', size: size, life: 1.1, max: 1.1 });
+  };
   Game.prototype.addScore = function (v) { var mul = this.fx.double > 0 ? 2 : 1; this.score += v * mul; return v * mul; };
 
   Game.prototype.land = function (p) {
