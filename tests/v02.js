@@ -1,10 +1,10 @@
 // v0.2 checks: attract/demo mode, QR code, reduced motion, per-zone platform patterns, titled screens.
 // Every browser context is a fresh in-memory profile, so no real save data is read or written.
-const { chromium } = require('playwright-core'); const path = require('path'); const { execFileSync } = require('child_process');
-const URL = 'file://' + path.resolve(__dirname, '../game/index.html'), OUT = path.resolve(__dirname, '../screenshots-review');
+const { chromium } = require('playwright-core'); const { launchOptions } = require('./chrome-path.js'); const path = require('path'); const { execFileSync } = require('child_process');
+const URL = require('url').pathToFileURL(path.resolve(__dirname, '../game/index.html')).href, OUT = path.resolve(__dirname, '../screenshots-review');
 const logs = [], fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.push(m); };
 async function open(name, vp, opts, query) {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader'] });
+  const browser = await chromium.launch(launchOptions({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader'] }));
   const ctx = await browser.newContext(Object.assign({ viewport: vp }, opts || {})); const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(name + ' ' + m.type() + ': ' + m.text()); });
   page.on('pageerror', e => logs.push(name + ' pageerror: ' + e.message));

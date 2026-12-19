@@ -1,9 +1,9 @@
 
-const { chromium } = require('playwright-core'); const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../game/index.html');
+const { chromium } = require('playwright-core'); const { launchOptions } = require('./chrome-path.js'); const path = require('path');
+const URL = require('url').pathToFileURL(path.resolve(__dirname, '../game/index.html')).href;
 const OUT = path.resolve(__dirname, '../screenshots-review');
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader'] });
+  const browser = await chromium.launch(launchOptions({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader'] }));
   const logs = [];
   for (const [name, vp] of [['booth', { width: 1600, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
     const ctx = await browser.newContext({ viewport: vp, hasTouch: name === 'phone' });

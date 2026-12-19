@@ -34,7 +34,7 @@ Prompt style used for every image: "polished modern 3D-rendered cartoon style li
 | All sound effects (flip, bounce, perfect, star, power-up, rocket, gull, crash, UI...) | Synthesized live with WebAudio oscillators and noise in game/src/audio.js. No sample files. | MIT (original code; effectively CC0) |
 | Music (menu + game loop; key rises with each sky zone) | Generated live by the same synth (pad + arpeggio + bass + light drums + pentatonic lead). No sample files. | MIT (original code; effectively CC0) |
 
-No downloaded CC0 music file was used in v0.1, because the synth music has no redistribution risk. Planned: Arthur may swap in tracks from his own packs from his own sound packs (Humble "Ultimate Game Audio Bundle"). IMPORTANT: check the bundle license first - tracks we are not allowed to redistribute must NOT be committed to the public repo (the build must still run without them). If a pack track is used, add a row here: file, pack name, license text/URL.
+No downloaded CC0 music file was used in v0.1, because the synth music has no redistribution risk. Planned: Arthur may swap in tracks from his own sound packs (Humble "Ultimate Game Audio Bundle"). IMPORTANT: check the bundle license first - tracks we are not allowed to redistribute must NOT be committed to the public repo (the build must still run without them). If a pack track is used, add a row here: file, pack name, license text/URL.
 
 ## Log of changes
 - 2026-12-14 v0.1.0: first playable. All assets above created today.

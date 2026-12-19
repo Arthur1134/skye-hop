@@ -1,8 +1,8 @@
 
-const { chromium } = require('playwright-core'); const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../game/index.html');
+const { chromium } = require('playwright-core'); const { launchOptions } = require('./chrome-path.js'); const path = require('path');
+const URL = require('url').pathToFileURL(path.resolve(__dirname, '../game/index.html')).href;
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch(launchOptions({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] }));
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   const page = await ctx.newPage(); const logs = [];
   page.on('console', m => { if (['error','warning'].includes(m.type())) logs.push(m.text()); }); page.on('pageerror', e => logs.push('PE ' + e.message));

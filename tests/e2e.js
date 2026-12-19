@@ -1,7 +1,7 @@
 
-const { chromium } = require('playwright-core');
+const { chromium } = require('playwright-core'); const { launchOptions } = require('./chrome-path.js');
 const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../game/index.html');
+const URL = require('url').pathToFileURL(path.resolve(__dirname, '../game/index.html')).href;
 const OUT = path.resolve(__dirname, '../screenshots-review');
 const logs = [];
 function botScript() {
@@ -14,7 +14,7 @@ function botScript() {
   }, 90);
 }
 async function run(name, vp, opts) {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader'] });
+  const browser = await chromium.launch(launchOptions({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader'] }));
   const ctx = await browser.newContext(Object.assign({ viewport: vp }, opts || {}));
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(name + ' ' + m.type() + ': ' + m.text()); });
