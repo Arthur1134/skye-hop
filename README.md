@@ -75,7 +75,7 @@ Options also include music and sound volume, screen shake, booth mode and **redu
 
 The browser tests use CHROME_PATH if it is set; otherwise they look for Google Chrome or Microsoft Edge (Windows, macOS) or Chrome/Chromium (Linux), and fall back to Playwright's default browser.
 
-To open it in WebStorm: **File > Open** and choose this folder. `game/index.html` can be opened with WebStorm's built-in browser preview. The project was checked with WebStorm 2026.3.1 code inspections, and the inspection fixes are in commit 17398e5 (`game/src/main.js`, `game/src/ui.js`). `npm run sim` can be run from `package.json` in WebStorm's Run panel.
+To open it in WebStorm: **File > Open** and choose this folder. `game/index.html` can be opened with WebStorm's built-in browser preview. The project was checked with WebStorm 2026.3.1 code inspections, and the inspection fixes are in commit 3bed7b9 (`game/src/main.js`, `game/src/ui.js`). `npm run sim` can be run from `package.json` in WebStorm's Run panel.
 
 ## Docs
 - [GAME-DESIGN-DOC.md](GAME-DESIGN-DOC.md) - design and a summary of the hackathon rules

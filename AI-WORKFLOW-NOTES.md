@@ -34,7 +34,7 @@ Arthur said his PC was online and to get started. The AI agent did the following
 12. **Asset library:** copied the generated art (raw generations, cut-out game assets, icons) to the Retro Gaming Dad asset library and added 30 rows to `ASSET-INDEX.csv` (BOM and CRLF kept, backup made first).
 
 ### 2026-12-14 (afternoon) - v0.2 (attract demo, QR, zone patterns, reduced motion)
-Arthur reported that he activated WebStorm and opened the project folder in it, and the resulting `.idea` files (project settings only) were committed locally as 049a884. Then he asked for v0.2. **Honest note: the v0.2 code was NOT written in, with, or by any JetBrains tool.** The AI agent (Grok Bot) wrote and tested it separately and then copied the files into the project folder that WebStorm has open. Nobody has used Junie, Air or WebStorm's AI features on this project yet.
+Arthur reported that he activated WebStorm and opened the project folder in it, and the resulting `.idea` files (project settings only) were committed locally as a5bcc7f. Then he asked for v0.2. **Honest note: the v0.2 code was NOT written in, with, or by any JetBrains tool.** The AI agent (Grok Bot) wrote and tested it separately and then copied the files into the project folder that WebStorm has open. Nobody has used Junie, Air or WebStorm's AI features on this project yet.
 13. **Reduced motion first.** Added a `reduce` setting (no dotted keys) and wired it into shake, flash, slow-mo, particles, parallax, cloud sway and the title animation.
 14. **Platform patterns.** Rewrote the generator so each zone mixes in set-pieces (stairs, zigzag, fork, moving chain, spring tower, crumble bridge, narrow path, drift). `tests/balance-sim.js` now also checks that every pattern shows up in the zone it belongs to and that every gap is within the bounce height (9,404 gaps, 0 problems), and re-measured difficulty (OK bot about 58 s median, was about 66 s).
 15. **Attract/demo mode.** The balance-sim bot was moved into the game as `src/bot.js` so the booth can show Skye playing by itself. Test: 31 s idle on the title starts the demo, the bot climbs by itself (about 450 m in 7 s), any key or click starts a real game, Esc returns, scores and the games counter are untouched.
@@ -52,15 +52,15 @@ Arthur playtested Skye Hop and reported bugs and control feel. The AI agent fixe
 ### 2026-12-18 - WebStorm 2026.3.1 pass
 Arthur used JetBrains WebStorm 2026.3.1 on the project:
 23. **Inspections.** Ran WebStorm's code inspections on the project (`inspect.bat`).
-24. **Inspection fixes (commit 17398e5, "Fix WebStorm inspection warnings in main.js and ui.js").** In `game/src/main.js`, the Fullscreen API calls in `SH.toggleFullscreen` returned promises that were not handled; they now catch rejections. In `game/src/ui.js`, the unused `Menu.prototype.vis` method was removed.
+24. **Inspection fixes (commit 3bed7b9, "Fix WebStorm inspection warnings in main.js and ui.js").** In `game/src/main.js`, the Fullscreen API calls in `SH.toggleFullscreen` returned promises that were not handled; they now catch rejections. In `game/src/ui.js`, the unused `Menu.prototype.vis` method was removed.
 25. **Simulation from WebStorm.** Ran `npm run sim` (the balance and reachability simulation) from `package.json` in WebStorm's Run panel: it checked the platform gaps and found 0 unreachable, and exited with code 0.
 26. **Cross-platform test problem found.** Running `npm run smoke` on Windows failed with `Failed to launch chromium because executable doesn't exist at /usr/bin/google-chrome`, because `tests/t2.js` (and the other browser tests) had a Linux-only Chrome path. The tests were then changed to find Chrome or Edge automatically on Windows, macOS and Linux (new `tests/chrome-path.js`), and `npm run sim` and `npm run smoke` were rerun on Windows.
 
 ## JetBrains usage
 - [x] Install WebStorm on Arthur's PC (done 2026-12-14 ~10:00 AM PT: WebStorm 2026.3.1).
 - [x] Arthur activated WebStorm (as he reported to the agent on 2026-12-14; the agent did not see the sign-in or the license type).
-- [x] Project folder opened in WebStorm by Arthur (reported 2026-12-14); the `.idea` files were committed locally as 049a884. This is only evidence that the IDE opened the project, not evidence of AI-tool use.
+- [x] Project folder opened in WebStorm by Arthur (reported 2026-12-14); the `.idea` files were committed locally as a5bcc7f. This is only evidence that the IDE opened the project, not evidence of AI-tool use.
 - [x] Ran `npm run sim` from `package.json` in WebStorm's Run panel (2026-12-18).
-- [x] Ran WebStorm code inspections and fixed the warnings they found in `game/src/main.js` and `game/src/ui.js` (2026-12-18, commit 17398e5).
+- [x] Ran WebStorm code inspections and fixed the warnings they found in `game/src/main.js` and `game/src/ui.js` (2026-12-18, commit 3bed7b9).
 - Junie / JetBrains Air: not used on this project.
-- [x] `.idea` committed (049a884). [ ] `.junie` / `.air` folders: none exist yet.
+- [x] `.idea` committed (a5bcc7f). [ ] `.junie` / `.air` folders: none exist yet.
