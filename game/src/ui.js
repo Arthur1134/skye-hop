@@ -37,7 +37,6 @@
 
   // ---- Menu: vertical list of rows (button / toggle / slider / key)
   function Menu(items) { this.items = items; this.focus = 0; this.rects = []; this.drag = -1; this.t = 0; }
-  Menu.prototype.vis = function () { return this.items.filter(function (i) { return !i.hidden; }); };
   Menu.prototype.step = function (d) {
     var n = this.items.length, f = this.focus;
     for (var k = 0; k < n; k++) { f = (f + d + n) % n; if (!this.items[f].hidden && this.items[f].kind !== 'info') break; }

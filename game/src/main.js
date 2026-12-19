@@ -19,8 +19,8 @@
 
   SH.toggleFullscreen = function () {
     try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else Promise.resolve((document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement)).catch(() => {});
     } catch (e) {}
   };
 
